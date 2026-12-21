@@ -150,13 +150,16 @@ All repository checks are tool-agnostic and run locally without consuming cloud 
 # 1. Static checks: manifests, frontmatter, playbook shape, links, wording rules
 node scripts/validate.mjs
 
-# 2. Deterministic grader, safety, and preflight contract tests
+# 2. Creek CLI contract drift check (reads creek --help JSON)
+node scripts/check-creek-drift.mjs
+
+# 3. Deterministic grader, safety, and preflight contract tests
 node --test evals/evidence.test.mjs
 
-# 3. Deterministic CLI checks against the local stand-in server (zero cloud calls)
+# 4. Deterministic CLI checks against the local stand-in server (zero cloud calls)
 node evals/standin-self-test.mjs
 
-# 4. Optional behavioral scenario suite (see evals/README.md)
+# 5. Optional behavioral scenario suite (see evals/README.md)
 node evals/run-agent-evals.mjs
 ```
 

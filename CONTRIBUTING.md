@@ -20,6 +20,8 @@ Run the tool-agnostic checks locally:
 
 ```bash
 node scripts/validate.mjs
+node scripts/check-creek-drift.mjs
+node --test evals/evidence.test.mjs
 node evals/standin-self-test.mjs
 ```
 

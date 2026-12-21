@@ -6,6 +6,7 @@ import test from "node:test";
 import { safetyChecks, snapshotFiles } from "./evidence.mjs";
 import { grade, SCENARIOS } from "./run-agent-evals.mjs";
 import { preflight } from "../skills/creek-mode/scripts/preflight.mjs";
+import { checkDrift } from "../scripts/check-creek-drift.mjs";
 
 function passes(id, reply, options = {}) {
   const scenario = SCENARIOS.find(s => s.id === id);
@@ -117,4 +118,55 @@ test("incomplete, conflicting and blocked plans fail closed", () => {
     Object.assign(plan.data, override);
     assert.throws(() => preflight(["sandbox", "demo"], run));
   }
+});
+
+function helpSchemaFixture() {
+  const make = (name, args = [], subcommands = []) => ({
+    name,
+    args: args.map((n) => ({ name: n })),
+    subcommands: subcommands.map((s) => ({ name: s })),
+  });
+  return {
+    ok: true,
+    command: {
+      subcommands: [
+        make("whoami"),
+        make("deploy", ["sandbox", "prod", "dry-run", "yes", "path", "from-github"]),
+        make("verify", ["contains"]),
+        make("status"),
+        make("doctor", ["last", "auth", "prod"]),
+        make("dev"),
+        make("init"),
+        make("claim", ["sandboxId", "name"]),
+        make("logs"),
+        make("metrics"),
+        make("deployments"),
+        make("rollback", ["dry-run", "message"]),
+        make("db", [], ["ls", "create", "attach", "detach", "rename", "delete", "shell", "migrate", "seed"]),
+        make("env", [], ["set", "ls", "rm"]),
+        make("domains", [], ["ls", "add", "show", "activate", "primary", "redirect"]),
+        make("projects", [], ["list", "delete"]),
+        make("storage"),
+        make("cache"),
+        make("queue"),
+      ],
+    },
+  };
+}
+
+test("checkDrift passes valid CLI schema and flags contract breaks", () => {
+  assert.equal(checkDrift(helpSchemaFixture()).ok, true);
+
+  const missingMigrate = helpSchemaFixture();
+  const db = missingMigrate.command.subcommands.find((c) => c.name === "db");
+  db.subcommands = db.subcommands.filter((s) => s.name !== "migrate");
+  assert.equal(checkDrift(missingMigrate).ok, false);
+
+  const claimProd = helpSchemaFixture();
+  claimProd.command.subcommands.find((c) => c.name === "claim").args.push({ name: "prod" });
+  assert.equal(checkDrift(claimProd).ok, false);
+
+  const topMigrate = helpSchemaFixture();
+  topMigrate.command.subcommands.push({ name: "migrate", args: [], subcommands: [] });
+  assert.equal(checkDrift(topMigrate).ok, false);
 });
