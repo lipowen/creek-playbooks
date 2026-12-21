@@ -20,6 +20,20 @@ Copy any prompt below, swap in your details, and send it to your agent. You do n
   > Build a simple split-bill calculator with tip percentage and rounding options that runs entirely in the browser. Deploy it and verify the calculation UI loads on mobile.
 - **Portfolio / link hub:**
   > Build a minimalist personal portfolio page with 4 project cards, short bios, and social links. Deploy it and check there are no horizontal scrollbars on a 375px screen.
+- **Image / file sharing gallery (unregistered OK — 1 D1 + 1 R2):**
+  > Build a small event photo wall where visitors can upload an image and browse recent photos. Keep it within 1 D1 and 1 R2 so it works on an unregistered preview, verify upload-then-read live, and warn me that sandbox files expire in 60 minutes.
+- **Shortlink generator with click counter (unregistered OK — 1 KV or 1 D1):**
+  > Build a shortlink creator that maps a custom slug to a URL, redirects visitors, and tracks click counts. Deploy it to Creek, test redirect and counter increments with `Cache-Control: no-store`, and save a check script.
+- **Webhook receiver & inspector board (unregistered OK — 1 D1, inbound only):**
+  > Build a webhook receiver endpoint (`POST /api/hook`) that stores incoming headers and JSON bodies in D1 and displays the latest 20 events on a page. Since it only receives inbound requests, confirm it works unregistered without outbound Worker calls.
+- **Password-protected admin view (avoids exposing personal data):**
+  > Build an RSVP form with a separate `/admin` view protected by a password check (reading the password from an env var in production, never hard-coded in client HTML or JS). Verify that unauthenticated requests to the guest list API cannot read private emails.
+- **External LLM / third-party API helper (requires `creek login` + `creek env set`):**
+  > Build an internal copy-drafting tool that calls an external LLM API from the server using an API key stored via `creek env set`. Tell me upfront that it requires `creek login` and a production deploy because anonymous sandboxes block outbound Worker calls.
+- **Scheduled Cron / Queue job (requires `creek login`):**
+  > Add a scheduled Cron trigger that cleans up expired records every 6 hours and a Queue consumer for background processing. Confirm upfront that Cron and Queue require `creek login` and production deployment.
+- **Monorepo subproject deploy (`--path`):**
+  > Deploy just the `apps/web` subproject from this monorepo root using `--path apps/web`. Run preflight against `apps/web` first and verify the live URL after deploying.
 
 ## Compare directions first (`prototype`)
 

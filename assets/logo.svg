@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="creek-playbooks logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+    <linearGradient id="stream" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)" />
+  <polygon points="64,18 103,40 103,88 64,110 25,88 25,40" fill="none" stroke="#93c5fd" stroke-opacity="0.35" stroke-width="4" stroke-linejoin="round" />
+  <path d="M28 54 C46 40, 56 68, 74 54 C84 46, 92 48, 100 44" fill="none" stroke="url(#stream)" stroke-width="8" stroke-linecap="round" />
+  <path d="M28 74 C46 60, 56 88, 74 74 C84 66, 92 68, 100 64" fill="none" stroke="url(#stream)" stroke-opacity="0.72" stroke-width="8" stroke-linecap="round" />
+</svg>

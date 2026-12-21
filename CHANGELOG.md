@@ -2,6 +2,20 @@
 
 All notable changes to `creek-playbooks` are documented in this file.
 
+## 0.3.0 — 2026-12-21
+
+### Added
+
+- `scripts/check-creek-drift.mjs` to detect breaking drift against live `creek --help` JSON (reads stdout via a temp file to avoid 64KB pipe truncation), plus deterministic contract tests (`#1`).
+- `E9` end-to-end stand-in evaluation (`start` → `ship` → `verify`) covering exact single sandbox deploy, live `GET`, `creek.toml`, re-runnable check script, and `Cache-Control: no-store` enforcement (`#3`).
+- Expanded `skills/creek-help/references/recipes.md` with copyable prompts for R2 image galleries, shortlink generators, webhook receivers, password-protected admin views, external API/LLM tools, Cron/Queue jobs, and monorepo `--path` deploys (`#5`).
+- Original geometric SVG icon at `assets/logo.svg`, wired into `plugin.json` and `.cursor-plugin/plugin.json` (`#5`).
+
+### Changed
+
+- Sharpened 12-playbook routing boundaries in `skills/creek-mode/SKILL.md` (`start` feasibility vs `discover`, and `change` DB schema migrations vs `migrate-to-creek`), improving `qwen3:8b` routing from `113/117` to `117/117` across 39 boundary cases × 3 trials (`#2`).
+- Calibrated production references and playbooks from a live authenticated smoke test on `@solcreek/cli@0.4.59`: prod `deploy --prod` auto-provisions D1 (`creek-<uuid-hex>`) without auto-applying `migrations/*.sql`; `env set` returns `applied: false, pendingDeploy: true`; `env ls` is write-only (`valuesWriteOnly: true`); `deployments list --project <slug>` avoids `unknown_command`; documented `db detach --from <slug> --as <BINDING> --yes` cleanup flow (`#4`).
+
 ## 0.2.0 — 2026-12-21
 
 ### Added

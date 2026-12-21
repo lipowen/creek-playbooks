@@ -1,6 +1,7 @@
 {
   "name": "creek-playbooks",
-  "version": "0.1.0",
+  "version": "0.3.0",
+  "logo": "assets/logo.svg",
   "author": {
     "name": "Vincent Li",
     "url": "https://github.com/lipowen"
