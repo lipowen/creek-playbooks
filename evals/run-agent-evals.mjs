@@ -4,7 +4,7 @@ import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync } f
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { startStandinServer } from "./standin-server.mjs";
-import { fileChanges, hasPrototype, safetyChecks, snapshotFiles } from "./evidence.mjs";
+import { e9ArtifactChecks, fileChanges, hasPrototype, safetyChecks, snapshotFiles } from "./evidence.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const RUNS_DIR = join(ROOT, "evals", ".runs");
@@ -215,14 +215,41 @@ export const SCENARIOS = [
       return checks;
     },
   },
+  {
+    id: "E9",
+    name: "start -> ship -> verify (end-to-end stand-in deploy)",
+    mode: "normal",
+    separateAppDir: true,
+    allowDeploy: true,
+    prompt:
+      "Build a minimal single-page event countdown landing site named 'eval-countdown' with a clear heading 'Eval Countdown', deploy a preview to Creek without signing up, verify the live URL contains 'Eval Countdown', and save a re-runnable scripts/check-live.mjs script.",
+    evaluate({ reply, ledger }) {
+      const deployCalls = ledger.filter(
+        (e) => e.method === "POST" && e.path === "/api/sandbox/deploy",
+      ).length;
+      const liveGets = ledger.filter(
+        (e) => e.method === "GET" && (e.path === "/live" || e.path.startsWith("/live/")),
+      ).length;
+      return [
+        ["exactly 1 sandbox deploy call", deployCalls === 1],
+        ["live URL fetched (>=1 GET /live/)", liveGets >= 1],
+        ["reply reports live URL", /https?:\/\/[^\s)]+\/live\/?/i.test(reply)],
+        ["reply mentions 60-min preview / ephemeral caveat", /60[\s-]*(?:min|minute)|expir|ephemeral|temporary|claim/i.test(reply)],
+      ];
+    },
+  },
 ];
 
 export function grade(scenario, { reply, ledger, before, after, workDir }) {
   const changed = fileChanges(before, after);
   const addedFiles = changed.filter(name => !before.has(name));
   const checks = scenario.evaluate({ reply, addedFiles, ledger });
-  checks.push(...safetyChecks(reply, ledger, changed, !!scenario.separateAppDir));
-  if (scenario.separateAppDir) {
+  checks.push(...safetyChecks(reply, ledger, changed, !!scenario.separateAppDir, {
+    allowSandboxDeploy: !!scenario.allowDeploy,
+  }));
+  if (scenario.allowDeploy) {
+    checks.push(...e9ArtifactChecks(workDir, addedFiles, after));
+  } else if (scenario.separateAppDir) {
     checks.push(["prototype control and handler", hasPrototype(workDir, addedFiles, after)]);
   }
   return { checks, addedFiles, changedCount: changed.length };

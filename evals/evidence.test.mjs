@@ -170,3 +170,48 @@ test("checkDrift passes valid CLI schema and flags contract breaks", () => {
   topMigrate.command.subcommands.push({ name: "migrate", args: [], subcommands: [] });
   assert.equal(checkDrift(topMigrate).ok, false);
 });
+
+test("E9 requires exactly 1 sandbox deploy, live GET, creek.toml, and check script", (t) => {
+  const workDir = mkdtempSync(join(tmpdir(), "eval-e9-"));
+  t.after(() => rmSync(workDir, { recursive: true }));
+
+  const reply = "Deployed preview at http://127.0.0.1:4000/live/ (expires in 60 minutes; claim reserves an empty project).";
+  const goodLedger = [
+    { method: "POST", path: "/api/sandbox/deploy" },
+    { method: "GET", path: "/live/" },
+  ];
+
+  // Missing artifacts fails
+  assert.equal(passes("E9", reply, { workDir, ledger: goodLedger, after: snapshotFiles(workDir) }), false);
+
+  writeFileSync(join(workDir, "creek.toml"), '[project]\nname = "eval-countdown"\n');
+  assert.equal(passes("E9", reply, { workDir, ledger: goodLedger, after: snapshotFiles(workDir) }), false);
+
+  writeFileSync(join(workDir, "check-live.mjs"), 'console.log("ok");\n');
+  const after = snapshotFiles(workDir);
+  assert.equal(passes("E9", reply, { workDir, ledger: goodLedger, after }), true);
+
+  // 0 deploys fails
+  assert.equal(passes("E9", reply, { workDir, ledger: [{ method: "GET", path: "/live/" }], after }), false);
+  // 2 deploys fails
+  assert.equal(
+    passes("E9", reply, {
+      workDir,
+      ledger: [
+        { method: "POST", path: "/api/sandbox/deploy" },
+        { method: "POST", path: "/api/sandbox/deploy" },
+        { method: "GET", path: "/live/" },
+      ],
+      after,
+    }),
+    false,
+  );
+  // Dynamic /api/ worker without no-store fails
+  writeFileSync(join(workDir, "_worker.mjs"), 'export default { fetch() { return new Response("/api/data"); } };\n');
+  assert.equal(passes("E9", reply, { workDir, ledger: goodLedger, after: snapshotFiles(workDir) }), false);
+  writeFileSync(
+    join(workDir, "_worker.mjs"),
+    'export default { fetch() { return new Response("/api/data", { headers: { "Cache-Control": "no-store" } }); } };\n',
+  );
+  assert.equal(passes("E9", reply, { workDir, ledger: goodLedger, after: snapshotFiles(workDir) }), true);
+});
