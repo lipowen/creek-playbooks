@@ -34,6 +34,15 @@ const cases = [
   ["discover", "我想幫工作室做點東西但還沒想到要做什麼功能，可以一步步問我嗎？"],
   ["promote", "我把剛才在 sandbox 試玩的網站登入升級成正式永久專案。"],
   ["migrate-to-creek", "把我現有的 Next.js 專案搬上 Creek，先幫我盤點設定。"],
+  ["start", "Can Creek run a daily cron emailer without signing up? Just evaluate feasibility."],
+  ["discover", "I'm not sure what to build for my book club yet — ask me simple questions one by one."],
+  ["promote", "My anonymous sandbox preview looks great and I just logged in. Graduate it to a permanent project with a real DB."],
+  ["ship", "The app is already a production project and the local build is green. Deploy the latest commit to prod."],
+  ["migrate-to-creek", "I already built a Vite + Hono app locally for another host. Move this existing repo to Creek."],
+  ["change", "幫我把現有的報名表加上備註欄位，並安全遷移正式資料庫。"],
+  ["operate", "幫我查一下正式資料庫目前總共有幾筆報名資料，再匯出成 JSON。"],
+  ["creek-help", "我還不知道怎麼描述需求，可以給我一句用來做投票牆的範例句嗎？"],
+  ["discover", "完全沒頭緒，想做個小工具但不知道該包含什麼，一步步引導我想清楚。"],
 ];
 
 const model = process.env.EVAL_MODEL;
