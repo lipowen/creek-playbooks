@@ -14,7 +14,7 @@ Skip this section if you already use Node.js and an AI coding tool.
 1. **Install Node.js.** Go to [nodejs.org](https://nodejs.org), download the version marked **LTS**, and run the installer.
 2. **Check that it worked.** Open a terminal (on macOS: the **Terminal** app; on Windows: **PowerShell**), type `node -v`, and press Enter. You should see `v18` or a higher number.
 3. **Install one AI coding tool:** Cursor, Claude Code, or Antigravity. The matching page under [`adapters/`](adapters/) covers that tool.
-4. **Get this playbooks folder.** With git, run `git clone https://github.com/lipowen/creek-playbooks.git`. Without git, open the repository page on GitHub, click **Code → Download ZIP**, and unzip it.
+4. **Get this playbooks folder.** The repository is private for now, so ask its owner to add your GitHub account first (or to send you the folder as a ZIP). With access and git, run `git clone https://github.com/lipowen/creek-playbooks.git`. With access but without git, open the repository page on GitHub, click **Code → Download ZIP**, and unzip it.
 5. **Open the folder in your AI coding tool**, then continue with step 2 below.
 
 ## 1. Open or install the playbooks

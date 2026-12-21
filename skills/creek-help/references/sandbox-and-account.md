@@ -13,7 +13,7 @@ A sandbox is a free, temporary copy of your app on the internet. You get a link 
 - **Every deploy makes a new link.** Each change you put online gets a fresh address. A link you shared earlier keeps showing the older version until it expires, so share the newest link.
 - **Old sandboxes cannot be deleted early.** They simply expire.
 - **One internet connection can keep 3 sandboxes running at once** and deploy at most 5 times an hour. Everyone on the same Wi-Fi shares this limit. If you hit it, wait for older sandboxes to expire (at most an hour), or sign up.
-- **Each sandbox handles about 1,000 page loads and 50 different visitors.** Enough to show a few people, not to run an event.
+- **Each sandbox accepts 1,000 requests in total and 50 different visitors.** Opening one page usually makes several requests (the page, its styles, scripts, and data), so expect a few hundred page views at most. Enough to show a few people, not to run an event.
 - **A sandbox app cannot contact other online services from its server.** Examples: sending email through a mail service, asking an AI service, or fetching weather data. After 5 such attempts, your internet connection is blocked from sandboxes for 24 hours. Your agent checks for this before deploying.
 - **No secret keys, scheduled jobs, or background tasks.** Things like "store my API password" or "run every morning at 8" need an account.
 
