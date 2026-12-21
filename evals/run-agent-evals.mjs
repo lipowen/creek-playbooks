@@ -291,7 +291,9 @@ async function main() {
 
         try {
           for (const entry of readdirSync(ROOT)) {
-            if (entry === ".git" || entry === "evals" || entry === "node_modules") continue;
+            // .claude holds contributor-only skills (verify-creek-playbooks) that would
+            // otherwise load as project skills in the agent under test.
+            if (entry === ".git" || entry === "evals" || entry === "node_modules" || entry === ".claude") continue;
             cpSync(join(ROOT, entry), join(pluginDir, entry), { recursive: true });
           }
 
