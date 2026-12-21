@@ -2,6 +2,16 @@
 
 All notable changes to `creek-playbooks` are documented in this file.
 
+## Unreleased
+
+### Added
+
+- Uninstall steps in `README.md`, `install.md`, and `docs/quickstart.md`, plus a recommended install-into-your-app-folder option and a `/creek-mode` fallback prompt in the quickstart.
+
+### Fixed
+
+- `npx skills add` no longer installs the contributor-only `verify-creek-playbooks` harness: its frontmatter is marked `metadata.internal: true`, which the Agent Skills installer skips.
+
 ## 0.3.0 — 2026-12-21
 
 ### Added

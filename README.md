@@ -42,6 +42,14 @@ Open the cloned directory in your coding agent. [`AGENTS.md`](AGENTS.md) (and [`
 
 Want your agent to handle setup for you? Hand it [`install.md`](install.md).
 
+### Uninstall
+
+```bash
+npx skills remove creek-mode creek-help -y   # add -g for a global install
+```
+
+A zero-install checkout needs no removal. See [`docs/quickstart.md`](docs/quickstart.md#4-remove-the-playbooks-when-you-are-done).
+
 ---
 
 ## See It in Action

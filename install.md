@@ -83,3 +83,14 @@ Verify auth status anytime with:
 ```bash
 npx -y creek@latest whoami --json
 ```
+
+## Uninstall
+
+If installed via `npx skills`, run in the same directory (add `-g` for a global install):
+
+```bash
+npx skills remove creek-mode creek-help -y
+npx skills list
+```
+
+Confirm neither `creek-mode` nor `creek-help` is listed. A zero-install checkout needs no removal: close or delete the folder.

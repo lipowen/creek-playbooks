@@ -19,6 +19,13 @@ Skip this section if you already use Node.js and an AI coding tool.
 
 ## 1. Open or install the playbooks
 
+- **Recommended for a new app: install into its own folder.** Create an empty folder for your app, open a terminal in it, and run the command for your tool (while the repository is private, use the path of your downloaded copy instead of `lipowen/creek-playbooks`):
+
+  ```bash
+  npx skills add lipowen/creek-playbooks -y -a claude-code   # or: -a cursor, -a antigravity
+  ```
+
+  Then open that folder in your AI coding tool. Your app files stay in their own folder, and the playbooks only apply inside it.
 - **Fastest (no install):** Clone this repository and open the folder in Cursor, Claude Code, or Antigravity. [`AGENTS.md`](../AGENTS.md) and [`CLAUDE.md`](../CLAUDE.md) wire everything up automatically.
 - **Tool-specific install:** Follow [`adapters/cursor.md`](adapters/cursor.md), [`adapters/claude-code.md`](adapters/claude-code.md), or [`adapters/antigravity.md`](adapters/antigravity.md).
 
@@ -35,6 +42,10 @@ Examples:
 - Need prompt ideas:
   > Show me example prompts for building and checking a Creek app.
 
+Mentioning "Creek" in your request is the most reliable way to get the Creek steps. If your agent does not follow them, start your message with `/creek-mode` (Claude Code), for example:
+
+> /creek-mode Build an event sign-up form that saves name and email.
+
 ## 3. Understand unregistered vs registered
 
 In short: without an account, your app gets a free link that disappears after 60 minutes, along with anything typed into it. Sign up when the app has to stay online, keep real data, or talk to other online services. [`sandbox-and-account.md`](../skills/creek-help/references/sandbox-and-account.md) explains this in plain language, including when to sign up and why to keep your project folder safe.
@@ -50,3 +61,16 @@ Your agent checks `npx -y creek@latest whoami --json` automatically:
   - Permanent production deploys (`--prod`), custom domains, secrets (`creek env`), persistent team databases (`creek db`), `logs`, `metrics`, `rollback`, and outbound external API access.
 
 To upgrade from an unregistered tryout, run `npx -y creek@latest login`, reserve a project name with `creek claim <sandboxId> [--name <slug>]` if desired, and then deploy fresh with `creek deploy --prod --json`.
+
+## 4. Remove the playbooks when you are done
+
+The playbooks only affect the folder they are installed in, but you can remove them once you no longer build Creek apps:
+
+- **Installed with `npx skills add`:** run this in the same folder (add `-g` if you installed globally):
+
+  ```bash
+  npx skills remove creek-mode creek-help -y
+  ```
+
+  Run `npx skills list` afterwards; it should no longer list `creek-mode` or `creek-help`. Your app files are not touched.
+- **Opened the cloned folder:** nothing is installed. Close the folder, or delete it if you no longer need it.

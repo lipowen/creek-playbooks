@@ -1,6 +1,8 @@
 ---
 name: verify-creek-playbooks
 description: Drive the creek-playbooks plugin's Creek CLI path the way a user does and capture proof. Starts the repo's local Creek stand-in server, runs the real pinned `creek` CLI against it, and records CLI JSON, the live page and every HTTP request. For the agent path (an agent with the plugin loaded answering a prompt) it points at evals/run-agent-evals.mjs. Use before claiming a playbook command, stand-in route or CLI contract works, when reproducing an eval failure by hand, or when /qa or another skill needs to exercise this repo. Contributor tool; not part of the shipped plugin.
+metadata:
+  internal: true
 ---
 
 # verify-creek-playbooks
