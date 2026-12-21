@@ -8,9 +8,10 @@
    - Unregistered sandboxes cannot roll back and have no deployment history. Explain this plainly and move to [`bug-fix.md`](bug-fix.md) to fix and redeploy (watching the 3-sandbox/IP cap).
 2. **List recent deployments.** Run:
    ```bash
-   npx -y creek@latest deployments --json
+   npx -y creek@latest deployments list --project <slug> --json
    ```
-   Identify the broken current production deployment ID and the target previous `active` deployment ID. (Pass `--project <slug>` when running outside the project directory.)
+   (Always include the `list` subcommand — on CLI `0.4.59`, `creek deployments --project <slug>` can misparse `<slug>` as an unknown subcommand.)
+   Identify the broken current production deployment ID and the target previous `active` deployment ID.
 3. **Preview the rollback.** Run:
    ```bash
    npx -y creek@latest rollback [deployment-id] --dry-run --json

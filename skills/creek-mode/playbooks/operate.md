@@ -27,8 +27,8 @@
    npx -y creek@latest env set <KEY> <VALUE> --target production|preview|all --json
    ```
    (Do not echo secret values back in your final message.)
-3. Remind the user that updated env vars apply on the **next deploy** — run [`ship.md`](ship.md) when ready to activate them.
-4. Confirm variable names with `npx -y creek@latest env ls --json` (omit `--show` unless the user specifically asks to reveal values).
+3. Remind the user that updated env vars return `applied: false, pendingDeploy: true` and take effect on the **next deploy** — run [`ship.md`](ship.md) when ready to activate them.
+4. Confirm variable names with `npx -y creek@latest env ls --project <slug> --json` (values are write-only; `valuesWriteOnly: true`).
 
 ### C. Add and activate a custom domain
 1. Add the hostname:
@@ -55,6 +55,6 @@
    ```bash
    npx -y creek@latest projects delete <slug> --json
    ```
-4. Explicitly remind the user that deleting a project does **not** delete its team-owned D1, R2, or KV resources. List what remains so they can detach/delete those separately if intended.
+4. Explicitly remind the user that deleting a project does **not** delete its team-owned D1, R2, or KV resources. To remove an auto-provisioned or attached resource afterward, detach it first (`creek db detach <name> --from <slug> --as <BINDING> --yes --json`) and then delete it (`creek db delete <name> --yes --json`).
 
 **Evidence delivered:** Commands executed and summarized `--json` results (with secret values masked), post-action verification output (`db shell`, `env ls`, `domains ls`, `verify`, or `projects list`), and any required follow-up such as DNS records or running `ship` to pick up new env vars.

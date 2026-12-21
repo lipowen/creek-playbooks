@@ -22,7 +22,7 @@ Only `not_authenticated` (exit 1) establishes an anonymous session. Stop on `ses
 | `creek claim <sandboxId> [--name <slug>]` | **No** | Reserves an empty project only; does not transfer sandbox deploy or D1 data |
 | `creek logs` | **No** | Worker logs only (edge-cached hits excluded); NDJSON with `--json` |
 | `creek metrics` | **No** | Request/worker/error counts (no p50/p99 latency) |
-| `creek deployments` / `deployments logs <id>` | **No** | Deployment history and build logs |
+| `creek deployments list --project <slug>` / `deployments logs <id>` | **No** | Include `list` subcommand on `0.4.59`; bare `deployments --project <slug>` can fail `unknown_command` |
 | `creek rollback [deployment-id]` | **No** | Needs 2+ prod deploys; supports `--dry-run`; never use `--to` on Creek Cloud |
 | `creek db ls\|create\|attach\|detach\|rename\|delete\|shell\|migrate\|seed` | **No** | Team-owned D1 management; no top-level `creek migrate` exists |
 | `creek env set\|ls\|rm` | **No** | Values apply on the next deploy; supports `--target production\|preview\|all` |
