@@ -37,7 +37,7 @@ scripts/check-live.mjs
 skills-lock.json
 ```
 
-Review `scripts/` file by file. Exclude private tooling by its exact path and keep browser assets such as `scripts/app.js` and their imports public. Check the built site with those exclusions applied. [`preflight.mjs`](../scripts/preflight.mjs) stops the deploy when such files would be published.
+Review `scripts/` file by file. Exclude private tooling by its exact path and keep browser assets such as `scripts/app.js` and their imports public. Check the built site with those exclusions applied. [`preflight.mjs`](../scripts/preflight.mjs) blocks known private files, including `scripts/check-live.mjs`. Review the rest of the output manually.
 
 ## Save points
 
