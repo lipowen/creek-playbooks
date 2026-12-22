@@ -83,6 +83,21 @@ Verify auth status anytime with:
 npx -y creek@latest whoami --json
 ```
 
+## Update
+
+Once a day `creek-mode` checks GitHub for a newer version and offers it at the end of a task. It updates only after you agree. The request contains no project details. Your agent may ask permission to run `update-check.mjs`. Declining does not affect your task. Set `CREEK_PLAYBOOKS_NO_UPDATE_CHECK=1` to turn it off.
+
+Versions before 0.4.0 have no reminder, so update them once by hand:
+
+| Installed with | Update |
+|---|---|
+| `npx skills add` | In the same folder: `npx skills update creek-mode creek-help -p -y`. For a global install use `-g` instead of `-p`. To only look, use `npx skills check` with the same names and `-p` or `-g` |
+| Claude Code marketplace | `claude plugin marketplace update creek-playbooks`, then `claude plugin update creek-playbooks@creek-playbooks` |
+| A cloned folder | `git pull` in that folder |
+| Anything else | Install again the same way |
+
+Then start a new conversation so your agent loads the new version.
+
 ## Uninstall
 
 If installed via `npx skills`, run in the same directory (add `-g` for a global install):

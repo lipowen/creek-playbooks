@@ -31,7 +31,7 @@ Local verification harness for `creek-playbooks`. It runs the real `creek` CLI a
 ## Run
 
 ```bash
-node --test evals/evidence.test.mjs
+node --test evals/evidence.test.mjs evals/update-check.test.mjs
 node evals/standin-self-test.mjs
 EVAL_MODEL=qwen3:8b EVAL_TRIALS=3 node evals/route-evals.mjs
 node evals/run-agent-evals.mjs

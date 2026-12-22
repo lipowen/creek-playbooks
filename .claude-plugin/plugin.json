@@ -1,6 +1,6 @@
 {
   "name": "creek-playbooks",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Build and test locally, connect a Creek account, and publish, verify and maintain Creek apps.",
   "author": {
     "name": "Vincent Li",

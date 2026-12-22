@@ -439,6 +439,7 @@ async function main() {
                 CREEK_API_URL: standin.baseUrl,
                 CREEK_SANDBOX_API_URL: standin.baseUrl,
                 NO_COLOR: "1",
+                CREEK_PLAYBOOKS_NO_UPDATE_CHECK: "1",
               },
               timeoutMs: scenario.timeoutMs ?? 180_000,
             },

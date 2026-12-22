@@ -13,6 +13,7 @@ Thanks for helping keep `creek-playbooks` accurate, concise, and tool-agnostic.
    - End with an `**Evidence delivered:** ...` line.
    - Mark every command requiring authentication with **(Requires `creek login`)**.
 6. **Keep prose original and direct.** Write in clear, original English; agents already reply in whatever language the user writes in.
+7. **Raise the version when `skills/` changes.** Set the same version in `skills/creek-mode/SKILL.md` and the three `plugin.json` files. Installed copies compare it to find updates. `validate.mjs` checks this against `origin/main`, so fetch first.
 
 ## Verify before opening a PR
 
@@ -21,7 +22,7 @@ Run the tool-agnostic checks locally:
 ```bash
 node scripts/validate.mjs
 node scripts/check-creek-drift.mjs
-node --test evals/evidence.test.mjs
+node --test evals/evidence.test.mjs evals/update-check.test.mjs
 node evals/standin-self-test.mjs
 ```
 

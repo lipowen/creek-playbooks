@@ -46,6 +46,10 @@ Open the cloned directory in your coding agent. [`AGENTS.md`](AGENTS.md) (and [`
 
 Want your agent to handle setup for you? Hand it [`install.md`](install.md).
 
+### Update
+
+`creek-mode` checks for a newer version at most once a day and asks before updating. To update yourself, or if you installed a version before 0.4.0, see [`install.md`](install.md#update).
+
 ### Uninstall
 
 ```bash
@@ -95,7 +99,7 @@ node scripts/validate.mjs
 node scripts/check-creek-drift.mjs
 
 # 3. Deterministic grader, safety, and preflight contract tests
-node --test evals/evidence.test.mjs
+node --test evals/evidence.test.mjs evals/update-check.test.mjs
 
 # 4. Deterministic CLI checks against the local stand-in server (zero cloud calls)
 node evals/standin-self-test.mjs

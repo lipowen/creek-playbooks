@@ -56,6 +56,8 @@ For a first release, the agent checks your CLI sign-in. On a supported local des
 
 The agent checks the connection in the same environment, confirms the intended project and runs a deployment plan. Only a requested production release goes live. For private tests keep using local data. [Branch previews](../skills/creek-help/references/how-creek-works.md) share production resources.
 
+To get a newer version, say yes when your agent offers one, or follow the [update steps](../install.md#update).
+
 ## 4. Remove the playbooks when you are done
 
 The playbooks only affect the folder they are installed in, but you can remove them once you no longer build Creek apps:
