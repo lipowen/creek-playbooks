@@ -18,16 +18,20 @@
 
 Go through all eight. Skip one only when the app has no such part, and say so.
 
-1. **Public files.** Find the folder Creek uploads: the build output, or the whole project folder for a plain HTML app. List its files minus [publication exclusions](../references/project-notes.md#keep-private-files-out-of-the-public-site). Look for exports, spreadsheets, databases, backups, key files, notes and source maps. Read the list yourself: preflight recognizes only some private names.
+First list every file Creek would upload and every server route. Before you finish, account for each one: it has a problem, or you checked it and it is fine. Do not stop at the first serious problem.
+
+1. **Public files.** Find the folder Creek uploads: the build output, or the whole project folder for a plain HTML app. List its files minus [publication exclusions](../references/project-notes.md#keep-private-files-out-of-the-public-site). Look for exports, spreadsheets, databases, backups, key files, notes and source maps. Read the list yourself: preflight recognizes only some private names. Creek sends a matching file before the server code runs, unless `[build] run_worker_first` covers its path (`packages/cli/src/utils/worker-bundle.ts`). A login check in server code therefore does not protect a page or file in this folder.
 2. **Exposed keys.** Look for keys, tokens and passwords in browser code, built files and tracked files. If the repository has a remote, also check past commits by name only, with `git log --all --format=%h --name-only -G"<pattern>"`. Some keys are designed to be public. Check the kind before reporting one.
-3. **Pages and APIs without a login.** List the routes that return, export or change private data. Confirm that the server checks access on each one. A hidden button or a password check in browser code protects nothing.
+3. **Pages and APIs without a login.** List the routes that return, export or change private data. Confirm that the server checks access on each one. Compare similar routes: if editing needs a login but exporting does not, find out why. A hidden button or a password check in browser code protects nothing. If the app has its own login, also check that signing out ends the session on the server, password reset links expire and work once, and repeated guesses are limited.
 4. **Other people's records.** Where a route takes an ID, confirm that the server checks that the record belongs to the requester.
-5. **Unsafe input.** Look for SQL built by joining strings, user text inserted as raw HTML, missing length limits, and server requests to an address the user supplies.
+5. **Unsafe input.** Look for SQL built by joining strings, user text inserted as raw HTML, missing length limits, and server requests to an address the user supplies. Where a request triggers a paid service such as AI, email or text messages, check who can call it and whether use is capped. Without a cap, a stranger can run up the bill.
 6. **Stored copies of private responses.** Confirm `Cache-Control: no-store` on responses with private data. Check that errors and logs do not include it.
 7. **Previews and deploy keys.** Check whether [previews reach production data](../references/creek-facts.md#preview-deploys-and-automation) and whether a CI job uses a full-access `CREEK_TOKEN`. If already signed in, `npx -y creek@latest env ls --project <slug> --json` shows which variable names reach previews **(Requires `creek login`)**.
 8. **Known package problems.** With an existing lockfile, say that package names and versions go to the package registry, then run the package manager's audit, such as `npm audit --omit=dev --audit-level=high --json`. Without a lockfile, mark this as not checked. Never run an automatic fix.
 
 ## Report
+
+Before reporting a problem, try to prove yourself wrong: look for a check elsewhere that already stops it, and drop the problem if you find one. Then search the rest of the app for the same mistake and list every place together, so that one fix does not leave the others open.
 
 Report a problem only if you can say who could do what, and what they would get. Mark it **confirmed** when you observed it or traced it completely in the source, otherwise **suspected**. Use everyday words and put file and line at the end of each item.
 
