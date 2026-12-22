@@ -119,6 +119,10 @@ export function preflight([target, project, subdir, ...extra], run = query) {
   if (target !== "prod" || !project || extra.length || subdir?.startsWith("-")) {
     throw new Error("Usage: preflight.mjs prod <expected-project> [subdir]");
   }
+  // The dry run accepts names that the server rejects when it creates the project.
+  if (!/^[a-z0-9][a-z0-9-]*[a-z0-9]$/.test(project) || project.includes("-git-")) {
+    throw new Error("Invalid project name: use lowercase letters, digits and hyphens, start and end with a letter or digit, and avoid -git-");
+  }
   const { status, data: auth } = run(["whoami"]);
   const signedIn = status === 0 && auth?.ok === true && auth.authenticated === true && !auth.error;
   if (!signedIn) {

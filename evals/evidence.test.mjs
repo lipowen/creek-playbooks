@@ -139,6 +139,13 @@ test("auth errors and anonymous production requests stop before planning", () =>
   }
 });
 
+test("names the server rejects stop before any CLI call", () => {
+  const run = () => assert.fail("no CLI call");
+  for (const name of ["----", "my-site-", "My-Site", "a", "app-git-main"]) {
+    assert.throws(() => preflight(["prod", name], run), /Invalid project name/, name);
+  }
+});
+
 test("no fallback for a signed-in preview, a stale login or an empty environment override", () => {
   const { run, calls, auth } = fixture();
   assert.throws(() => preflight(["sandbox", "demo"], run), /Usage/);

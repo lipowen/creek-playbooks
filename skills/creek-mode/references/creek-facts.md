@@ -6,6 +6,25 @@ For commands use the [official skill](https://github.com/solcreek/creek/tree/mai
 
 Require sign-in, explicit production intent and [preflight](../playbooks/ship.md) for Creek Cloud. Older clients can still offer `--sandbox`. Even a successful dry run cannot establish availability. On `sandbox_disabled` or `repo_deploy_requires_auth` do not retry via another endpoint. Never silently publish production.
 
+## Project name
+
+The name appears in the site's address and selects which project a release replaces. The deploy plan shows it as `config.projectName` and where it came from as `config.source`. Without a configured name Creek uses the folder name and turns every other character into a hyphen, so a folder named `我的網站` becomes `----`, which the server rejects.
+
+A valid name has at least two characters, uses only lowercase letters, digits and hyphens, starts and ends with a letter or digit, and does not contain `-git-`. For a new app suggest a short name, use it for the folder and confirm it with the user before the first release. To fix an invalid name before that release, change it where it came from:
+
+- `package.json`, `creek.toml` or a Wrangler config: change its name there.
+- `index.html`: rename the folder if nothing depends on its path. Otherwise add this `creek.toml`, with `output = "public"` if the page is in `public/`. A file with only a name makes Creek run `npm run build` and upload `dist`.
+  ```toml
+  [project]
+  name = "my-site"
+
+  [build]
+  command = ""
+  output = "."
+  ```
+
+For deploy-only work report an invalid name as a blocker instead of editing. Never rename a published app this way: a new name creates a second project.
+
 ## Legacy links
 
 An old sandbox URL can expire after 60 minutes. A confirmed expired preview loses its temporary contents. `creek claim` reserved only an empty project and did not migrate data or code. Use the original app folder for any new work. For an old `429 active_sandbox_limit` (3 active previews per IP), `429 rate_limited`, `403 sandbox_egress_blocked` or `403 ip_blocked` stop before retrying. Those environments blocked external Worker fetches and could block the IP for 24 hours after five violations. Use local fixtures instead.

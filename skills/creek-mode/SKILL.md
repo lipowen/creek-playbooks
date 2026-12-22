@@ -34,7 +34,7 @@ Open only the matching playbook. Prefer a requested emergency recovery first, th
 | Vague idea, guide me step by step | [`playbooks/discover.md`](playbooks/discover.md) |
 | Build a first version or assess a specific idea | [`playbooks/start.md`](playbooks/start.md) |
 | Move an existing repository from another platform | [`playbooks/migrate-to-creek.md`](playbooks/migrate-to-creek.md) |
-| Continue an earlier project, find a lost link, switch computer | [`playbooks/resume.md`](playbooks/resume.md) |
+| Continue an earlier project, find a lost link, switch computer, or an earlier link that no longer opens | [`playbooks/resume.md`](playbooks/resume.md) |
 | Compare design or interaction options locally | [`playbooks/prototype.md`](playbooks/prototype.md) |
 | Publish, first permanent release, deploy-only, preview-only request or deployment plan | [`playbooks/ship.md`](playbooks/ship.md) |
 | GitHub push, CI/CD, pull request previews | [`playbooks/automate.md`](playbooks/automate.md) |

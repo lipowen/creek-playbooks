@@ -27,11 +27,11 @@ Re-run `npx -y creek@latest whoami --json` on the original machine. Proceed only
 
 Do not ask for the value in chat, and do not put it in a command you run: both keep a copy of it.
 
-1. The user signs in at [app.creek.dev](https://app.creek.dev), opens the project, and opens its environment variables page.
+1. The user signs in at [app.creek.dev](https://app.creek.dev) with the account and team that will publish. For a first release they choose **New Project**, enter the exact [project name](creek-facts.md#project-name) you give them and choose **Create Project**. This publishes nothing. Otherwise they open the existing project. Then they open **Environment**.
 2. They add the exact name you give them (for example `RESEND_API_KEY`), paste the value there, and save. If the project has branch previews, limit the variable to production unless previews need it.
 3. They come back and say "done".
 
-Then confirm that the **name** exists with `npx -y creek@latest env ls --project <slug> --json`, and explain that a new value takes effect on the next authorized deploy.
+Then confirm that the project and the variable **name** exist with `npx -y creek@latest env ls --project <slug> --json`, and explain that a new value takes effect on the next authorized deploy.
 
 If the user already pasted a secret into the chat, do not repeat it. Tell them to create a new key at the service that issued it and to delete the old one.
 
