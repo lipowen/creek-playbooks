@@ -6,6 +6,7 @@
 - Match checks to the requested behavior and verify reusable checks against good and broken responses.
 - `preflight.mjs` stops when a static project folder would publish a file under `scripts/` that no page loads, and reads `.assetsignore` with the same gitignore rules as Creek.
 - `security` playbook: a read-only check for public private files, exposed keys, missing access checks and unsafe input, reported in plain language.
+- Routing names feasibility questions, error codes, environment variable changes and concept questions more precisely.
 - `operate` deletes a project before its approved resources and no longer detaches them first.
 
 
