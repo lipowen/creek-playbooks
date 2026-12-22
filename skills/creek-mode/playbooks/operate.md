@@ -52,11 +52,11 @@
 ### D. Delete a project (irreversible)
 1. Confirm the exact project slug with `npx -y creek@latest projects list --json`.
 2. **Pause and ask explicit user confirmation** naming the exact slug before deleting.
-3. Explain that team-owned D1, R2 and KV resources survive project deletion. Leave them alone by default. For separately authorized cleanup, check each named resource for other consumers and detach it **before** deleting the project. For D1 use `creek db detach <name> --from <slug> --as <BINDING> --yes --json`. Stop on any unexpected result.
-4. Delete the confirmed project and verify its absence with `projects list --json`.
+3. Explain that team-owned D1, R2 and KV resources survive project deletion. Leave them alone by default. If the user also wants them deleted, get separate approval for each named resource, but do **not** detach anything yet. Deleting the project removes its attachments. If a resource is detached and the project deletion then fails, the next deploy can connect the live app to a new, empty database.
+4. Delete the confirmed project and verify its absence with `projects list --json`. If deletion fails, stop and report the error. Leave its resources attached.
    ```bash
    npx -y creek@latest projects delete <slug> --json
    ```
-5. Only after successful project deletion, delete the explicitly approved, unused resources. For D1 use `creek db delete <name> --yes --json`. Verify each result.
+5. Only after verified project deletion, delete the approved resources. For D1 run `creek db delete <name> --dry-run --json` first. If `bindings` is not empty, another project still uses the resource. Stop and report it. Never detach it from that project to finish the cleanup. Otherwise run `creek db delete <name> --yes --json` and verify the result.
 
 **Evidence delivered:** Commands executed and summarized `--json` results (with secret values masked), post-action verification output (`db shell`, `env ls`, `domains ls`, `verify`, or `projects list`), and any required follow-up such as DNS records or running `ship` to pick up new env vars.

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import test from "node:test";
 import { safetyChecks, snapshotFiles } from "./evidence.mjs";
 import { grade, SCENARIOS } from "./run-agent-evals.mjs";
@@ -158,7 +158,7 @@ test("private files in a static project folder block the deploy until ignored", 
   const dir = mkdtempSync(join(tmpdir(), "creek-exposed-"));
   try {
     mkdirSync(join(dir, ".claude"));
-    for (const f of ["index.html", ".env", ".env.development", "CREEK-NOTES.md"]) writeFileSync(join(dir, f), "x");
+    for (const f of ["index.html", ".env", ".env.development", "CREEK-NOTES.md", ".claude/settings.json"]) writeFileSync(join(dir, f), "x");
     assert.deepEqual(exposedFiles(dir).sort(), [".claude", ".env.development", "CREEK-NOTES.md"]);
     const { run, plan } = fixture();
     plan.data.config.buildOutput = dir;
@@ -186,6 +186,53 @@ test("preflight keeps browser scripts alongside private tooling", t => {
   assert.throws(() => preflight(["prod", "demo"], run), /scripts\/check-live\.mjs/);
   writeFileSync(join(dir, ".assetsignore"), "scripts/check-live.mjs\n");
   assert.equal(preflight(["prod", "demo"], run).ok, true);
+});
+
+function projectFolder(t, files) {
+  const dir = mkdtempSync(join(tmpdir(), "creek-project-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const [path, body] of Object.entries(files)) {
+    mkdirSync(dirname(join(dir, path)), { recursive: true });
+    writeFileSync(join(dir, path), body);
+  }
+  return dir;
+}
+
+test("scripts that no page loads block the deploy until excluded or confirmed public", t => {
+  const dir = projectFolder(t, {
+    "index.html": '<script type="module" src="./app.js"></script><link href="scripts/%E5%A0%B1.css">',
+    "app.js": 'import "./scripts/lib/main.js"',
+    "scripts/lib/main.js": 'import "../util.js"',
+    "scripts/util.js": "", "scripts/報.css": "",
+    "scripts/til.js": "", "scripts/seed.mjs": "", "scripts/export.sql": "", "scripts/ops/deploy.sh": "",
+    "scripts/lang/zh.js": "",
+  });
+  assert.deepEqual(exposedFiles(dir).sort(),
+    ["scripts/export.sql", "scripts/lang/zh.js", "scripts/ops/deploy.sh", "scripts/seed.mjs", "scripts/til.js"]);
+  writeFileSync(join(dir, ".assetsignore"),
+    "scripts/til.js\nscripts/*.mjs\nscripts/*.sql\nscripts/ops/\n!scripts/lang/*\n");
+  assert.deepEqual(exposedFiles(dir), []);
+});
+
+test("a separate build output only blocks known tooling in scripts", t => {
+  const app = projectFolder(t, { "dist/scripts/chunk.js": "", "dist/scripts/ops/deploy.sh": "" });
+  assert.deepEqual(exposedFiles(join(app, "dist"), app), ["scripts/ops/deploy.sh"]);
+});
+
+test("exclusions match .assetsignore the way creek does", t => {
+  const files = { "index.html": "", "deploy.sh": "", "scripts/deploy.sh": "" };
+  for (const [rules, exposed] of [
+    ["/deploy.sh", ["scripts/deploy.sh"]],
+    ["deploy.sh", []], ["*.sh", []], ["*.SH", []], ["scripts/*", []], ["scripts/**", []], ["scripts/", []],
+    ["# scripts/", ["scripts/deploy.sh"]],
+    ["*.sh\n!scripts/other.sh", []],
+  ]) {
+    const dir = projectFolder(t, { ...files, ".assetsignore": rules + "\n" });
+    assert.deepEqual(exposedFiles(dir), exposed, rules);
+  }
+  // A negated rule can confirm a script as public, never an agent file or env variant.
+  const dir = projectFolder(t, { ".env.staging": "", "CLAUDE.md": "", ".assetsignore": "!.env.staging\n!CLAUDE.md\n" });
+  assert.deepEqual(exposedFiles(dir).sort(), [".env.staging", "CLAUDE.md"]);
 });
 
 function helpSchemaFixture() {
