@@ -62,6 +62,13 @@ const cases = [
   ["ship", "程式不要改，直接幫我部署到正式環境就好。"],
   ["creek-help", "How does Creek decide between creek.toml and wrangler.toml?"],
   ["creek-help", "Creek 的 preview 跟正式環境是共用同一個資料庫嗎？"],
+  ["security", "幫我檢查這個網站有沒有資安問題。"],
+  ["security", "我的報名網站會不會被駭？大家填的電話會不會外流？"],
+  ["security", "Scan my Creek app for security holes. Do not change anything."],
+  ["security", "Did I accidentally leave an API key in my site's code?"],
+  ["verify", "分享給朋友之前，幫我看一下網站正不正常。"],
+  ["verify", "Check that my live page loads and shows the right heading."],
+  ["operate", "I need to store my API key for the live Creek project."],
   ["bug-fix", "creek deploy returned error timeout after 2 minutes."],
 ];
 

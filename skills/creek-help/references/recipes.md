@@ -61,6 +61,11 @@ Copy any prompt below, swap in your details, and send it to your agent. You do n
 - > Just deploy this repo to production. Do not change my code or add files. Give me the URL, the deployment ID, and the check result.
 - > Verify my deployed URL end to end: check expected headings, run a real write-then-read on the API, save a re-runnable check script, check mobile width, and make sure no secrets or private data leak before I share the link.
 
+## Check security (`security`)
+
+- > Check my app for security problems. Do not change anything. Tell me in plain language what to fix first.
+- > Can strangers see the list of people who signed up on my site? Check the code and tell me how you know.
+
 ## Deploy on every push (`automate`)
 
 - > Set up automatic deploys for this GitHub repo: pushing to `main` publishes to production. Tell me what pull request previews can access before turning them on.

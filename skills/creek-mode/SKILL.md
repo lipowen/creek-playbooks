@@ -3,7 +3,7 @@ name: creek-mode
 description: >-
   Guide Creek app work from a local prototype to an authenticated release.
   Use for planning, building, migrating, deploying, verifying, changing,
-  debugging, tuning, resuming, rolling back or operating a Creek project.
+  debugging, tuning, security checks, resuming, rolling back or operating a Creek project.
 ---
 
 # Creek Mode
@@ -32,7 +32,7 @@ Open only the matching playbook. Prefer a requested emergency recovery first, th
 | Intent | Playbook |
 |---|---|
 | Vague idea, guide me step by step | [`playbooks/discover.md`](playbooks/discover.md) |
-| Build a first version or assess a specific idea | [`playbooks/start.md`](playbooks/start.md) |
+| Build a first version or assess the feasibility of a specific idea | [`playbooks/start.md`](playbooks/start.md) |
 | Move an existing repository from another platform | [`playbooks/migrate-to-creek.md`](playbooks/migrate-to-creek.md) |
 | Continue an earlier project, find a lost link, switch computer, or an earlier link that no longer opens | [`playbooks/resume.md`](playbooks/resume.md) |
 | Compare design or interaction options locally | [`playbooks/prototype.md`](playbooks/prototype.md) |
@@ -40,7 +40,8 @@ Open only the matching playbook. Prefer a requested emergency recovery first, th
 | GitHub push, CI/CD, pull request previews | [`playbooks/automate.md`](playbooks/automate.md) |
 | Check a URL or mobile layout, verify behavior or review before sharing | [`playbooks/verify.md`](playbooks/verify.md) |
 | Edit an existing app, undo an edit or change its schema | [`playbooks/change.md`](playbooks/change.md) |
-| Failed deployment, unexpected behavior or app error | [`playbooks/bug-fix.md`](playbooks/bug-fix.md) |
+| Failed deployment, unexpected behavior, app error or an error code such as `sandbox_egress_blocked` | [`playbooks/bug-fix.md`](playbooks/bug-fix.md) |
 | Measure or improve speed | [`playbooks/perf.md`](playbooks/perf.md) |
 | Restore production immediately | [`playbooks/rollback.md`](playbooks/rollback.md) |
-| Manage stored records, exports, domains, environment variables or projects | [`playbooks/operate.md`](playbooks/operate.md) |
+| Manage stored records, exports, domains, environment variables (add, change or remove) or projects | [`playbooks/operate.md`](playbooks/operate.md) |
+| Review an app for security holes, leaked keys or exposed private data | [`playbooks/security.md`](playbooks/security.md) |
