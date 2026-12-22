@@ -4,6 +4,8 @@
 
 - Build and test locally first. Require an authenticated, explicit production request for cloud publication. Consolidate first releases into `ship` and resume after browser or terminal sign-in.
 - Match checks to the requested behavior and verify reusable checks against good and broken responses.
+- `preflight.mjs` stops when a static project folder would publish a file under `scripts/` that no page loads, and reads `.assetsignore` with the same gitignore rules as Creek.
+- `operate` deletes a project before its approved resources and no longer detaches them first.
 
 
 All notable changes to `creek-playbooks` are documented in this file.

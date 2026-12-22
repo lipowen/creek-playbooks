@@ -21,7 +21,7 @@ Create it in the app folder after the first successful deploy, and update it aft
 
 ## Keep private files out of the public site
 
-A plain HTML app with no build step deploys **the whole folder**, including `.claude/`, notes, and scripts. Creek skips `.env`, `.env.local`, `.env.production`, `.git`, and `node_modules`, but not those. Before deploying such an app, put this in `.assetsignore` at the folder root (add any other file that visitors should not see):
+A plain HTML app with no build step deploys **the whole folder**, including `.claude/`, notes, and scripts. Creek skips `.env`, `.env.local`, `.env.production`, `.git`, and `node_modules`, but not those. Before deploying such an app, put this in `.assetsignore` at the folder root (add any other file that visitors should not see). Rules follow gitignore. Preflight also stops on any file under `scripts/` that no page loads. Exclude it, or add a rule such as `!scripts/lang/zh.js` only after checking that visitors may see it:
 
 ```text
 .assetsignore
