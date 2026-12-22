@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -154,6 +155,27 @@ for (const pb of EXPECTED_PLAYBOOKS) {
   if (!routerText.includes(`playbooks/${pb}.md`)) {
     fail("skills/creek-mode/SKILL.md", `does not reference playbooks/${pb}.md`);
   }
+}
+
+// Users only learn about a change when the version moves: the update check and plugin managers compare it.
+const version = routerText.match(/^\s+version:\s*"(\d+\.\d+\.\d+)"$/m)?.[1];
+if (!version) fail("skills/creek-mode/SKILL.md", 'frontmatter needs metadata.version, such as "1.2.3"');
+for (const rel of ["plugin.json", ".cursor-plugin/plugin.json", ".claude-plugin/plugin.json"]) {
+  if (!readFileSync(join(ROOT, rel), "utf-8").includes(`"version": "${version}"`)) {
+    fail(rel, `version must match skills/creek-mode/SKILL.md (${version})`);
+  }
+}
+const git = (...args) => spawnSync("git", ["-C", ROOT, ...args], { encoding: "utf-8" });
+const base = git("merge-base", "HEAD", "origin/main").stdout?.trim();
+if (base) {
+  const changed = git("diff", "--name-only", base, "--", "skills").stdout +
+    git("ls-files", "--others", "--exclude-standard", "--", "skills").stdout;
+  const released = git("show", `${base}:.claude-plugin/plugin.json`).stdout;
+  if (changed.trim() && released.includes(`"version": "${version}"`)) {
+    fail("skills", `changed since origin/main but the version is still ${version}. Raise it in SKILL.md and the three plugin.json files`);
+  }
+} else if (existsSync(join(ROOT, ".git"))) {
+  console.warn("Skipped the version bump check: origin/main is not available. Run git fetch origin main.");
 }
 
 // 4. Validate relative markdown links + 5. Originality & audience lint

@@ -18,6 +18,8 @@ Clone `lipowen/creek-playbooks` and launch Claude Code inside it. [`CLAUDE.md`](
   ```
 - **Marketplace catalog:** [`.claude-plugin/marketplace.json`](../../.claude-plugin/marketplace.json) declares `creek-playbooks` at source `./`. Run `/plugin marketplace add lipowen/creek-playbooks`, or point it at a local clone (also works with `npx skills add lipowen/creek-playbooks`).
 
+Claude Code leaves automatic updates off for most marketplaces that you add yourself. Turn them on under **Marketplaces** in `/plugin`, or follow the [update steps](../../install.md#update).
+
 ## Local verification
 
 ```bash

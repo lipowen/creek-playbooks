@@ -52,6 +52,8 @@ Open the Code tab and pick your earlier session in the sidebar, or start a new s
 
 > /creek-mode I want to continue with this app. Tell me where we left off and whether the link still works.
 
+If Claude says a newer version of the playbooks is available, answer "yes" to update, then start a new session in the same folder.
+
 To undo a change, say "Put it back the way it was before that change."
 
 ## If something goes wrong

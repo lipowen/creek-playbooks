@@ -4,11 +4,20 @@ description: >-
   Guide Creek app work from a local prototype to an authenticated release.
   Use for planning, building, migrating, deploying, verifying, changing,
   debugging, tuning, security checks, resuming, rolling back or operating a Creek project.
+metadata:
+  version: "0.4.0"
 ---
 
 # Creek Mode
 
 Respond in the user's language. Preserve commands, flags, paths, JSON keys, error codes and variable names.
+
+## First command
+
+Before looking at the project, run `node <folder of this file>/scripts/update-check.mjs` on its own, once per conversation. It asks GitHub at most once a day and leaves the project alone.
+
+- **No output, an error or a declined command:** continue with the request and do not mention the check.
+- **A newer version:** finish the request first, then end the reply with one sentence that names both versions and asks whether to update. Only after a yes, run the printed `commands` in the printed `folder` (or follow `docs`), then ask the user to start a new conversation.
 
 ## Decide the scope first
 

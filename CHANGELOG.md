@@ -1,18 +1,17 @@
 # Changelog
 
-## Unreleased
+All notable changes to `creek-playbooks` are documented in this file.
 
+## 0.4.0 — 2026-12-22
+
+- `creek-mode` checks for a newer version at most once a day and offers it after the requested work. It updates only after a yes. Update steps for each kind of install are in `install.md`.
+- `validate.mjs` fails when files under `skills/` change without a new version. The version stayed at 0.3.0 through several changes, so Claude Code plugin users were told they were up to date.
 - Build and test locally first. Require an authenticated, explicit production request for cloud publication. Consolidate first releases into `ship` and resume after browser or terminal sign-in.
 - Match checks to the requested behavior and verify reusable checks against good and broken responses.
 - `preflight.mjs` stops when a static project folder would publish a file under `scripts/` that no page loads, and reads `.assetsignore` with the same gitignore rules as Creek.
 - `security` playbook: a read-only check for public private files, exposed keys, missing access checks, unsafe input and uncapped paid services, reported in plain language.
 - Routing names feasibility questions, error codes, environment variable changes and concept questions more precisely.
 - `operate` deletes a project before its approved resources and no longer detaches them first.
-
-
-All notable changes to `creek-playbooks` are documented in this file.
-
-## Unreleased
 
 ### Added
 
