@@ -78,6 +78,7 @@ You can describe the task directly. [creek-mode](skills/creek-mode/SKILL.md) sel
 | Find earlier work, adapt an existing repo or edit a feature | [resume](skills/creek-mode/playbooks/resume.md), [migrate-to-creek](skills/creek-mode/playbooks/migrate-to-creek.md), [change](skills/creek-mode/playbooks/change.md) |
 | Publish once or automate releases | [ship](skills/creek-mode/playbooks/ship.md), [automate](skills/creek-mode/playbooks/automate.md) |
 | Check a page, diagnose a failure or measure performance | [verify](skills/creek-mode/playbooks/verify.md), [bug-fix](skills/creek-mode/playbooks/bug-fix.md), [perf](skills/creek-mode/playbooks/perf.md) |
+| Check for leaked data, exposed keys and missing access checks | [security](skills/creek-mode/playbooks/security.md) |
 | Recover a live release or manage data, domains and secrets | [rollback](skills/creek-mode/playbooks/rollback.md), [operate](skills/creek-mode/playbooks/operate.md) |
 
 For examples, see [creek-help](skills/creek-help/SKILL.md). For preview data access see [How Creek works](skills/creek-help/references/how-creek-works.md).
@@ -123,7 +124,7 @@ creek-playbooks/
 │   ├── plugin.json                 # Claude Code adapter manifest
 │   └── marketplace.json            # Claude Code marketplace catalog
 ├── skills/                         # Canonical Agent Skills source
-│   ├── creek-mode/                 # Intent router, preflight script, references, 13 playbooks
+│   ├── creek-mode/                 # Intent router, preflight script, references, 14 playbooks
 │   └── creek-help/                 # Prompting guide, recipes, how Creek works
 ├── docs/
 │   ├── quickstart.md

@@ -53,7 +53,7 @@ Stable handles: `creek <cmd> --json` keys (`ok`, `error`, `message`, `url`, `pro
 ## Drive (agent path)
 
 ```bash
-node evals/run-agent-evals.mjs E9          # one scenario; E1–E11 are listed in evals/README.md
+node evals/run-agent-evals.mjs E9          # one scenario; E1–E12 are listed in evals/README.md
 ```
 
 It starts its own stand-in, copies the plugin (without `.git`, `evals`, `node_modules`, `.claude`) to a temp dir, runs `claude -p --plugin-dir`, grades the reply, files and ledger, and appends a line to `evals/.runs/results-*.jsonl`. It needs `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` in the environment, because each trial uses a fresh `HOME`.

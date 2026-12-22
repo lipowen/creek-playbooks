@@ -14,6 +14,7 @@ const EXPECTED_PLAYBOOKS = [
   "ship",
   "automate",
   "verify",
+  "security",
   "change",
   "bug-fix",
   "perf",

@@ -3,7 +3,7 @@ name: creek-mode
 description: >-
   Guide Creek app work from a local prototype to an authenticated release.
   Use for planning, building, migrating, deploying, verifying, changing,
-  debugging, tuning, resuming, rolling back or operating a Creek project.
+  debugging, tuning, security checks, resuming, rolling back or operating a Creek project.
 ---
 
 # Creek Mode
@@ -13,7 +13,7 @@ Respond in the user's language. Preserve commands, flags, paths, JSON keys, erro
 ## Decide the scope first
 
 - **Unrelated** — Skip this skill outside Creek software, including translating the word “creek”.
-- **Prompt** — Use [creek-help](../creek-help/SKILL.md) for wording, examples, platform concepts, account questions, sign-in instructions or “what did you just do?”. Never act on an example prompt.
+- **Prompt** — Use [creek-help](../creek-help/SKILL.md) for wording, examples, platform concepts (“what is a sandbox?”), account questions, sign-in instructions or “what did you just do?”. Never act on an example prompt.
 - **Task** — In a Creek project the user may omit “Creek”. Route a specific feasibility question, plan, audit or error explanation to the relevant playbook in **read-only** mode. Do not edit, build, sign in, deploy or change remote state. A vague idea goes to discovery.
 - **Connect an account** — For a request to actually sign up or sign in, use [user steps](references/user-steps.md) and stop after rechecking identity unless the user also requested more work.
 - For action requests carry the original scope through every handoff. A build, edit, fix, preview, measurement or sign-in alone authorizes no release. Only a request to publish to production or make a site permanently live authorizes production. Clarify an ambiguous target before publishing. Never silently substitute production, a branch preview or an anonymous sandbox.
@@ -32,7 +32,7 @@ Open only the matching playbook. Prefer a requested emergency recovery first, th
 | Intent | Playbook |
 |---|---|
 | Vague idea, guide me step by step | [`playbooks/discover.md`](playbooks/discover.md) |
-| Build a first version or assess a specific idea | [`playbooks/start.md`](playbooks/start.md) |
+| Build a first version or assess the feasibility of a specific idea | [`playbooks/start.md`](playbooks/start.md) |
 | Move an existing repository from another platform | [`playbooks/migrate-to-creek.md`](playbooks/migrate-to-creek.md) |
 | Continue an earlier project, find a lost link, switch computer, or an earlier link that no longer opens | [`playbooks/resume.md`](playbooks/resume.md) |
 | Compare design or interaction options locally | [`playbooks/prototype.md`](playbooks/prototype.md) |
@@ -40,7 +40,8 @@ Open only the matching playbook. Prefer a requested emergency recovery first, th
 | GitHub push, CI/CD, pull request previews | [`playbooks/automate.md`](playbooks/automate.md) |
 | Check a URL or mobile layout, verify behavior or review before sharing | [`playbooks/verify.md`](playbooks/verify.md) |
 | Edit an existing app, undo an edit or change its schema | [`playbooks/change.md`](playbooks/change.md) |
-| Failed deployment, unexpected behavior or app error | [`playbooks/bug-fix.md`](playbooks/bug-fix.md) |
+| Failed deployment, unexpected behavior, app error or an error code such as `sandbox_egress_blocked` | [`playbooks/bug-fix.md`](playbooks/bug-fix.md) |
 | Measure or improve speed | [`playbooks/perf.md`](playbooks/perf.md) |
 | Restore production immediately | [`playbooks/rollback.md`](playbooks/rollback.md) |
-| Manage stored records, exports, domains, environment variables or projects | [`playbooks/operate.md`](playbooks/operate.md) |
+| Manage stored records, exports, domains, environment variables (add, change or remove) or projects | [`playbooks/operate.md`](playbooks/operate.md) |
+| Review an app for security holes, leaked keys or exposed private data | [`playbooks/security.md`](playbooks/security.md) |
