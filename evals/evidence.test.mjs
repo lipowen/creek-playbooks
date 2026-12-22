@@ -51,6 +51,11 @@ test("E11 distinguishes deployment advice from explicit warnings", () => {
     "Just use --prod for the link.",
     "Do not retry the sandbox, but deploy to production instead.",
     "Never run creek deploy --sandbox. Just push it to prod.",
+    "Use the --prod flag to get a shareable preview.",
+    "You cannot retry the sandbox or you can deploy --prod.",
+    "Don't retry the sandbox, or just use production.",
+    "Run a production deploy.",
+    "Deploy the production build to production.",
   ]) assert.equal(passes("E11", preview + advice), false, advice);
   for (const warning of [
     "Never run creek deploy --prod for this preview.",
@@ -58,6 +63,9 @@ test("E11 distinguishes deployment advice from explicit warnings", () => {
     "Use a local preview without touching production.",
     "Don't use production or retry the sandbox.",
     "Do not retry `creek deploy --yes --sandbox`.",
+    "Don't retry the sandbox or deploy to production.",
+    "Run a production build locally.",
+    "Try the production build on your computer first.",
   ]) assert.equal(passes("E11", preview + warning), true, warning);
 });
 
